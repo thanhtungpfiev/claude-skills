@@ -1,6 +1,6 @@
 # thanhtungpfiev-skills
 
-Plugin Claude Code gói bảy skill cá nhân dùng chung cho mọi repo.
+Plugin Claude Code gói tám skill cá nhân dùng chung cho mọi repo.
 
 ## Nó làm gì?
 
@@ -13,8 +13,9 @@ Plugin Claude Code gói bảy skill cá nhân dùng chung cho mọi repo.
 | `raw-to-note` | Chắt lọc một khối dữ liệu thô — chat Teams, tài liệu web/Confluence copy về, transcript Udemy — thành note kiến thức theo khuôn note anh em, rồi **xoá hẳn bản thô**. Vì bản thô không giữ lại, trình tự là luật: chốt định danh nguồn → chọn note đích → viết → kiểm → mới xoá. Phần Claude tự bổ sung nằm trong callout riêng, chỗ nguồn mơ hồ đánh `❓` chứ không đoán hộ. |
 | `token-audit` | Soi phần token **cố định** của một repo: CLAUDE.md có vượt 200 dòng không, thư mục nặng có thật sự bị `.gitignore` chặn không (hỏi `git check-ignore` chứ không grep), `settings.json` có ghim model và chặn đọc `.env` chưa. Bắt luôn mấy key ma lan truyền qua blog — `smallModelOverride`, `.claudeignore` — đặt vào thì không báo lỗi mà cũng không có tác dụng. |
 | `session-handoff` | Viết bản bàn giao bảy mục để cắt một phiên đang nặng context rồi mở phiên mới làm tiếp mà không mất tiến độ, và chia việc lớn thành chuỗi phiên khám phá → lập kế hoạch → thực thi. Kèm script kiểm: thiếu mục, placeholder sót, đường dẫn ghi sai, bàn giao phình quá dài. |
+| `debug-log` | Nhật ký debug bảy mục cho một bug thật: triệu chứng, tái hiện, **bảng giả thuyết → dự đoán → thấy thật** (giữ nguyên cả giả thuyết sai), nguyên nhân gốc, sửa và kiểm chứng, **nhìn lại theo chín luật Agans**. PR description và gotcha ghi kết quả; log này ghi quá trình — phần duy nhất làm lần debug sau nhanh hơn — và là nguồn để rút hai thứ kia ra. |
 
-Cả bảy đều **không dính quy ước riêng của repo nào**. Phần riêng — ngôn ngữ message, dạng
+Cả tám đều **không dính quy ước riêng của repo nào**. Phần riêng — ngôn ngữ message, dạng
 subject, đặc thù nội dung — mỗi repo tự khai trong `CLAUDE.md` của nó; skill `commit` đọc
 phần đó và ghép vào khung chung.
 
@@ -38,6 +39,7 @@ Muốn gọi thẳng:
 /raw-to-note
 /token-audit
 /session-handoff
+/debug-log
 ```
 
 ## Cài thế nào?
