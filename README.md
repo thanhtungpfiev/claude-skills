@@ -1,6 +1,6 @@
 # thanhtungpfiev-skills
 
-Plugin Claude Code gói tám skill cá nhân dùng chung cho mọi repo.
+Plugin Claude Code gói mười skill cá nhân dùng chung cho mọi repo.
 
 ## Nó làm gì?
 
@@ -14,8 +14,10 @@ Plugin Claude Code gói tám skill cá nhân dùng chung cho mọi repo.
 | `token-audit` | Soi phần token **cố định** của một repo: CLAUDE.md có vượt 200 dòng không, thư mục nặng có thật sự bị `.gitignore` chặn không (hỏi `git check-ignore` chứ không grep), `settings.json` có ghim model và chặn đọc `.env` chưa. Bắt luôn mấy key ma lan truyền qua blog — `smallModelOverride`, `.claudeignore` — đặt vào thì không báo lỗi mà cũng không có tác dụng. |
 | `session-handoff` | Viết bản bàn giao bảy mục để cắt một phiên đang nặng context rồi mở phiên mới làm tiếp mà không mất tiến độ, và chia việc lớn thành chuỗi phiên khám phá → lập kế hoạch → thực thi. Kèm script kiểm: thiếu mục, placeholder sót, đường dẫn ghi sai, bàn giao phình quá dài. |
 | `debug-log` | Nhật ký debug bảy mục cho một bug thật: triệu chứng, tái hiện, **bảng giả thuyết → dự đoán → thấy thật** (giữ nguyên cả giả thuyết sai), nguyên nhân gốc, sửa và kiểm chứng, **nhìn lại theo chín luật Agans**. PR description và gotcha ghi kết quả; log này ghi quá trình — phần duy nhất làm lần debug sau nhanh hơn — và là nguồn để rút hai thứ kia ra. |
+| `plan-week` | Lập kế hoạch tuần thành file tuần dạng checkbox, **bắt đầu từ tuần trước** chứ không từ trang trắng: việc chưa tick, việc dời từ 2 lần trở lên (đề xuất chia nhỏ hoặc bỏ thay vì dời lặng lẽ), dòng "Còn lại" của từng mạch, việc đã hẹn ngày. Xếp theo lịch khung và giới hạn việc mỗi ngày của repo, **đưa nháp duyệt trước khi ghi**. |
+| `review-week` | Review tuần hai nửa: nhìn checkbox xem trễ và quá tải ở đâu, rồi **hỏi đáp không mở note** — câu hỏi soạn từ chính note người dùng học trong tuần (`git log --since`), hỏi từng nhóm, chấm ✅/🟡/❌, ghi đáp án kèm link đọc lại và đánh dấu 🔁 để tuần sau hỏi lại. |
 
-Cả tám đều **không dính quy ước riêng của repo nào**. Phần riêng — ngôn ngữ message, dạng
+Cả mười đều **không dính quy ước riêng của repo nào**. Phần riêng — ngôn ngữ message, dạng
 subject, đặc thù nội dung — mỗi repo tự khai trong `CLAUDE.md` của nó; skill `commit` đọc
 phần đó và ghép vào khung chung.
 
@@ -40,6 +42,8 @@ Muốn gọi thẳng:
 /token-audit
 /session-handoff
 /debug-log
+/plan-week
+/review-week
 ```
 
 ## Cài thế nào?
