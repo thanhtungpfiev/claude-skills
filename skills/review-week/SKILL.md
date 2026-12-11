@@ -74,16 +74,41 @@ ty, việc quá to, mất hứng) quyết định tuần sau sửa thế nào; c
 
 ### Ghi kết quả
 
-Ghi vào mục review của **chính file tuần đó**, mỗi câu 🟡/❌ một khối:
+Ghi vào mục review của **chính file tuần đó**, gồm hai phần theo thứ tự.
+
+**1. Khối `### 📌 Tổng kết tuần`**, để sau xem lại nhanh mà không phải đọc cả file:
 
 ```markdown
-**C3. Ba lý do phải làm lỗi xảy ra lại?** 🔁
-- Đáp: … (rút từ note, không viết theo trí nhớ)
-- Đã trả lời: … (thiếu ý nào)
-- Xem: [[Note#Heading|nhãn]]
+### 📌 Tổng kết tuần
+
+**Kết quả buổi review <ngày>:** số câu, đúng / một phần / sai, nhóm nào bỏ và vì sao.
+
+**Việc:** xong X/Y, đạt Z% (xếp loại), so với tuần trước; việc trễ kèm lý do người dùng nói.
+
+**Đã làm được:**
+- <Mạch>: … (rút từ các ghi chú "Đã làm")
+
+**Kiến thức cần lưu ý:**
+- **<Ý>:** một hai câu, rồi `Xem [[Note#Heading|nhãn]]` (rút từ note, không theo trí nhớ)
+
+**5 phút cuối:**
+1. …
+
+**Câu cần hỏi lại tuần sau:** …
 ```
 
-Câu ✅ chỉ cần liệt kê số câu. Sau đó:
+**2. Mỗi câu hỏi đáp một thẻ gập**, dấu chấm và 🔁 đặt trên tiêu đề thẻ:
+
+```markdown
+> [!question]- C3. Ba lý do phải làm lỗi xảy ra lại? 🟡 🔁
+> - Đáp: … (rút từ note, không viết theo trí nhớ)
+> - Đã trả lời: … (thiếu ý nào)
+> - Xem: [[Note#Heading|nhãn]]
+```
+
+Thẻ phải **gập** (`-` sau `]`): đáp án để trần ngay dưới câu thì lần hỏi lại sau,
+người dùng mở file tuần là thấy đáp án, và buổi review thành chép lại. Câu ✅ chỉ
+cần liệt kê số câu. Sau đó:
 
 - Chép các câu 🔁 sang mục review của file tuần kế tiếp nếu file đó đã có; chưa có
   thì `plan-week` sẽ chép khi lập.
@@ -104,3 +129,6 @@ lộ trình, đừng để chìm trong file tuần.
   đánh dấu 🔁 thì chỗ hổng biến mất khỏi hệ thống.
 - **Ghi kết quả vào chỗ khác file tuần.** Kết quả nằm ngoài file tuần thì
   `plan-week` không thấy, câu 🔁 không bao giờ được hỏi lại.
+- **Nhận câu trả lời chép từ đáp án.** Câu trả lời trùng từng chữ với dòng "Đáp:"
+  thì không chấm ✅ — nói thẳng, đề nghị trả lời lại bằng lời của mình; người dùng
+  từ chối thì ghi là "không chấm" và giữ 🔁.

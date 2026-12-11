@@ -73,7 +73,8 @@ Mỗi tuần một note, việc là checkbox dưới heading từng ngày:
 5. **Ghi file tuần mới** theo khuôn của file tuần trước, **mỗi dòng việc có `⏳`**
    đúng ngày của heading: frontmatter, callout tổng
    quan, `## ✅ Việc trong tuần` theo ngày, `### Xa hơn`, mục trong giờ làm nếu
-   có, mục review (để trống phần kết quả), chép các câu 🔁 kèm đáp án sang, rồi
+   có, mục review (để trống phần kết quả), chép các câu 🔁 kèm đáp án sang (giữ dạng thẻ gập
+   `> [!question]-` để đáp án không lộ), rồi
    `## ⬆️ Lên trên`.
 6. **Đăng ký**: trỏ "Tuần đang chạy" trong note cửa vào sang file mới và thêm một
    dòng vào danh sách các tuần. Thiếu bước này là file mồ côi.
