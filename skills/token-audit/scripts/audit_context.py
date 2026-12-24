@@ -39,15 +39,20 @@ HEAVY_FILES = [
 # Key từng bị chép nhầm từ blog/bài hướng dẫn — không có trong Claude Code.
 BOGUS_SETTINGS_KEYS = {
     "smallModelOverride": (
-        "không tồn tại trong Claude Code; muốn ép model phụ (subagent, việc vặt)"
-        ' thì đặt env: {"ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-4-5-20251001"}'
+        "không tồn tại trong Claude Code; model cho việc nền là env"
+        " ANTHROPIC_DEFAULT_HAIKU_MODEL, cho subagent là env"
+        " CLAUDE_CODE_SUBAGENT_MODEL"
     ),
     "claudeignore": "Claude Code không đọc .claudeignore; nó theo .gitignore",
     "maxThinkingTokens": (
-        "không phải key của settings.json; dùng"
-        ' env: {"MAX_THINKING_TOKENS": "8000"}'
+        "không phải key của settings.json; chỉnh mức suy luận bằng"
+        ' "effortLevel": "medium"'
     ),
 }
+
+# Giá trị settings.json nhận cho effortLevel; "max" chỉ dùng được qua /effort
+# hoặc env CLAUDE_CODE_EFFORT_LEVEL.
+EFFORT_LEVELS = ("low", "medium", "high", "xhigh")
 
 SECRET_READ_DENIES = ("Read(.env", "Read(**/.env", "Read(**/*.env")
 
@@ -193,9 +198,23 @@ def check_settings(repo: Path) -> None:
 
     env = data.get("env", {})
     if "ANTHROPIC_SMALL_FAST_MODEL" in env:
-        add("PASS", f'ANTHROPIC_SMALL_FAST_MODEL = "{env["ANTHROPIC_SMALL_FAST_MODEL"]}"')
-    if "MAX_THINKING_TOKENS" in env:
-        add("PASS", f'MAX_THINKING_TOKENS = {env["MAX_THINKING_TOKENS"]}')
+        add("WARN", "ANTHROPIC_SMALL_FAST_MODEL đã lỗi thời",
+            "Đổi tên thành ANTHROPIC_DEFAULT_HAIKU_MODEL, hoặc bỏ hẳn nếu không "
+            "cần ghim phiên bản.")
+    # Số 0 vẫn có nghĩa (tắt suy luận trên Anthropic API với model cho phép).
+    if str(env.get("MAX_THINKING_TOKENS", "0")).strip() != "0":
+        add("WARN", f'MAX_THINKING_TOKENS = {env["MAX_THINKING_TOKENS"]} '
+            "không có tác dụng với model đời mới",
+            "Fable, Sonnet 5, Haiku 5.5, Opus 4.7 trở lên bỏ qua mọi giá trị "
+            'khác 0. Thay bằng "effortLevel": "medium" trong settings.json.')
+
+    if "effortLevel" in data:
+        if data["effortLevel"] in EFFORT_LEVELS:
+            add("PASS", f'effortLevel = "{data["effortLevel"]}"')
+        else:
+            add("WARN", f'effortLevel = "{data["effortLevel"]}" không hợp lệ',
+                f"settings.json chỉ nhận {', '.join(EFFORT_LEVELS)}. Muốn max thì "
+                "gõ /effort max trong phiên.")
 
     deny = data.get("permissions", {}).get("deny", [])
     if any(d.startswith(SECRET_READ_DENIES) for d in deny):

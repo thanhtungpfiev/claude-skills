@@ -36,7 +36,7 @@ dòng. Thoát mã 1 nếu có FAIL, 0 nếu không — dùng được trong hook
 |---|---|---|
 | **CLAUDE.md** | Số dòng và ước lượng token của mọi `CLAUDE.md` / `CLAUDE.local.md` trong repo; có khối luật compaction chưa | > 200 dòng là FAIL (khuyến nghị của Anthropic) |
 | **Thư mục nặng** | Hỏi thẳng `git check-ignore` xem `node_modules/`, `dist/`, `.next/`, lock file… **có mặt trong repo** có đang bị chặn không | Còn sót mục nào là FAIL |
-| **settings.json** | Có ghim `model` chưa · `env` có `ANTHROPIC_SMALL_FAST_MODEL` / `MAX_THINKING_TOKENS` không · `permissions.deny` đã chặn đọc `.env` chưa | Thiếu là WARN |
+| **settings.json** | Có ghim `model` chưa · `effortLevel` có hợp lệ không · `env` còn biến lỗi thời `ANTHROPIC_SMALL_FAST_MODEL` / `MAX_THINKING_TOKENS` không · `permissions.deny` đã chặn đọc `.env` chưa | Thiếu `model`/`deny`, sai `effortLevel` hoặc còn biến cũ là WARN |
 | **Key ma** | Bắt các key chép nhầm từ blog: `smallModelOverride`, `claudeignore`, `maxThinkingTokens` | Có là FAIL |
 | **File văn bản to** | File tracked > 100 KB kèm ước lượng token khi Read cả file | Có là WARN |
 
@@ -99,10 +99,7 @@ Khi nén context, luôn giữ: mục tiêu task hiện tại và tiêu chí hoà
 ```jsonc
 {
   "model": "sonnet",
-  "env": {
-    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-4-5-20251001",
-    "MAX_THINKING_TOKENS": "8000"
-  },
+  "effortLevel": "medium",
   "permissions": {
     "deny": ["Read(.env*)", "Read(**/*.secret)"]
   }
@@ -112,17 +109,30 @@ Khi nén context, luôn giữ: mục tiêu task hiện tại và tiêu chí hoà
 **`smallModelOverride` không tồn tại** — key này lan truyền qua vài bài hướng
 dẫn nhưng grep binary Claude Code ra 0 kết quả. Đặt nó vào `settings.json` thì
 không có gì báo lỗi, nó chỉ đơn giản là không có tác dụng, và bạn tưởng mình đã
-tối ưu. Knob thật là env `ANTHROPIC_SMALL_FAST_MODEL`.
+tối ưu. Model cho việc nền do env `ANTHROPIC_DEFAULT_HAIKU_MODEL` quyết định (tên
+cũ `ANTHROPIC_SMALL_FAST_MODEL` đã lỗi thời); model mặc định cho subagent là env
+`CLAUDE_CODE_SUBAGENT_MODEL`. Mặc định việc nền đã chạy model lớp Haiku, nên chỉ đặt
+biến đầu khi thật sự cần ghim một phiên bản.
 
 Tương tự, **không có file `.claudeignore`**. Claude Code theo `.gitignore` (bật
 sẵn qua `respectGitignore`). File nào cần chặn *đọc* — không chỉ chặn commit —
 thì phải khai trong `permissions.deny`; `.gitignore` chặn commit chứ không chặn
 Read, hai chuyện khác nhau.
 
-**Cạm bẫy `MAX_THINKING_TOKENS`:** hạ quá tay cho việc khó thì output kém, bạn
-phải bảo làm lại, và một vòng làm lại đắt hơn nhiều lần phần thinking token vừa
-tiết kiệm. Đây là "tiết kiệm giả". 8000 là mức hợp cho việc thường; kiến trúc
-hay debug nhiều bước thì bỏ hẳn giới hạn.
+**Phần suy luận chỉnh bằng `effortLevel`, không bằng `MAX_THINKING_TOKENS`.** Model
+dùng suy luận thích ứng (Fable, Sonnet 5, Haiku 5.5, Opus 4.7 trở lên) bỏ qua mọi
+giá trị khác 0 của biến này: đặt `8000` không báo lỗi mà cũng không giới hạn gì.
+`effortLevel` nhận `low` · `medium` · `high` · `xhigh`; riêng `max` không đặt được ở
+đây, phải gõ `/effort max` trong phiên hoặc dùng env `CLAUDE_CODE_EFFORT_LEVEL`. Env
+này thắng cả `/effort` lẫn `effortLevel`, nên đặt rồi quên thì đổi mức không ăn.
+
+**Cạm bẫy "tiết kiệm giả":** hạ mức suy luận quá tay cho việc khó thì output kém,
+bạn phải bảo làm lại, và một vòng làm lại đắt hơn nhiều lần phần token vừa tiết
+kiệm. `medium` hợp cho việc thường; kiến trúc hay debug nhiều bước thì lên `high`.
+
+*(Tên biến và danh sách model đối chiếu với tài liệu Claude Code ngày 2026-12-24.
+Phần này đổi theo đời model, nên nghi ngờ thì tra lại trang `env-vars` và
+`model-config`.)*
 
 ## 3. Báo cáo bằng số trước/sau
 
