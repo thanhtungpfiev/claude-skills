@@ -54,7 +54,7 @@ BOGUS_SETTINGS_KEYS = {
 # hoặc env CLAUDE_CODE_EFFORT_LEVEL.
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh")
 
-SECRET_READ_DENIES = ("Read(.env", "Read(**/.env", "Read(**/*.env")
+SECRET_READ_DENIES = ("Read(.env", "Read(./.env", "Read(**/.env", "Read(**/*.env")
 
 results: list[tuple[str, str, str]] = []  # (mức, tiêu đề, chi tiết)
 
@@ -127,14 +127,16 @@ def git_ignored(repo: Path, paths: list[str]) -> set[str]:
         return set()
     try:
         proc = subprocess.run(
-            ["git", "check-ignore", "--stdin"],
-            cwd=repo, input="\n".join(paths),
-            capture_output=True, text=True, timeout=30,
+            # -z: không có nó, git bọc tên có dấu trong ngoặc kép và mã bát phân.
+            # encoding: mặc định trên Windows là cp1252, gặp tên tiếng Việt là vỡ.
+            ["git", "check-ignore", "-z", "--stdin"],
+            cwd=repo, input="\0".join(paths),
+            capture_output=True, encoding="utf-8", errors="replace", timeout=30,
         )
     except (OSError, subprocess.TimeoutExpired):
         return set()
     return {line.strip().replace("\\", "/").rstrip("/")
-            for line in proc.stdout.splitlines() if line.strip()}
+            for line in proc.stdout.split("\0") if line.strip()}
 
 
 def check_gitignore(repo: Path) -> None:
@@ -237,7 +239,7 @@ def check_big_files(repo: Path) -> None:
     try:
         proc = subprocess.run(
             ["git", "ls-files", "-z"], cwd=repo,
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, encoding="utf-8", errors="replace", timeout=60,
         )
     except (OSError, subprocess.TimeoutExpired):
         return
