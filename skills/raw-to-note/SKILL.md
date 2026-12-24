@@ -36,6 +36,21 @@ toàn bộ trình tự của skill này:
 Luật 3 và 4 không đá nhau: 3 cấm sửa **theo trí nhớ**, 4 buộc sửa **theo bằng
 chứng vừa mở ra xem**. Ranh giới là bạn có mở thứ thật ra hay không.
 
+## Ít lượt thôi — mỗi lượt đọc lại cả phiên
+
+Thứ ngốn token ở đây không phải độ dài note mà là **số lượt gọi tool**: mỗi lượt
+nạp lại toàn bộ hội thoại, kể cả khối thô vừa đọc.
+
+- **Đọc khối thô đúng một lần, trọn vẹn.** Nó đã nằm trong context rồi, đừng mở
+  lại từng đoạn. Chỉ đọc tiếp khi lần đầu bị cắt giữa chừng.
+- **Gộp lệnh không phụ thuộc nhau vào một lượt** — tìm note, liệt kê thư mục, đối
+  chiếu nhiều đường dẫn.
+- **Ghi note một lần cho trọn**, đừng ghi khung rồi điền dần từng mục.
+- **Không gọi subagent.** Nó phải đọc lại khối thô từ đầu, và bản tóm tắt nó trả
+  về làm rơi đúng những chi tiết skill này sinh ra để giữ.
+
+Tiết kiệm lượt, **không tiết kiệm bước**: bốn luật cứng và thứ tự ở trên giữ nguyên.
+
 ## Bước 0 — Nguồn này tra ngược bằng gì?
 
 Trước khi đọc nội dung, trả lời: *sáu tháng nữa muốn xem lại câu gốc thì mở cái
@@ -63,8 +78,8 @@ Ba loại hay gặp. Cột thứ ba là phần dễ mất nhất, đọc kỹ tr
 
 ## Bước 2 — Chọn note đích, và nói ra trước khi ghi
 
-1. Tìm trong vault xem chủ đề này đã có note chưa — grep tên khái niệm chính,
-   xem thư mục kiến thức của project đang làm.
+1. Tìm trong vault xem chủ đề này đã có note chưa — **một lệnh** vừa grep mọi tên
+   khái niệm chính, vừa liệt kê thư mục kiến thức của project đang làm.
 2. **Có note rồi** → gộp vào đúng mục của nó, đừng tạo note thứ hai cùng chủ đề.
    Hai note cùng nói một thứ chắc chắn lệch nhau sau vài lần sửa.
 3. **Chưa có** → note mới, đặt cùng thư mục với các note cùng loại.
@@ -73,7 +88,8 @@ Ba loại hay gặp. Cột thứ ba là phần dễ mất nhất, đọc kỹ tr
 
 ## Bước 3 — Khuôn note lấy từ note anh em, không tự sáng tác
 
-Mở **hai note cùng thư mục** và bám theo: dòng breadcrumb đầu file, kiểu heading
+Mở **một note cùng thư mục** — gộp vào note có sẵn thì chính note đó là khuôn, khỏi
+mở thêm — và bám theo: dòng breadcrumb đầu file, kiểu heading
 (có emoji hay không), thứ tự các mục, mục `## 🔗 Liên quan` cuối file. Vault đã
 có kiểu của nó rồi; một note lạc khuôn đọc như note đi mượn.
 
@@ -97,29 +113,36 @@ Bản thô đã xoá — sau này không còn cách nào phân biệt ngoài d�
 
 ## Bước 5 — Kiểm, rồi mới xoá thô
 
-Rà đủ bốn thứ này trước khi động vào khối thô:
+Phần máy kiểm được chạy **một lệnh**, sau khi đã ghi xong note (script nằm trong
+thư mục của skill này):
 
-- [ ] **Dòng nguồn có mặt** trong note đích, đúng định danh chốt ở Bước 0.
-- [ ] **Không còn rác sót**: grep note đích tìm `\d\d:\d\d`, "Reacted", "reply",
-      "Edit this page". Sót một timestamp nghĩa là còn sót cả đoạn quanh nó.
-- [ ] **Không còn ký tự vô hình** — quét `U+00A0` trên cả note đích lẫn khối thô
-      sắp xoá. Quét bằng Python, đừng bằng grep: chính lệnh grep là thứ bị nó
-      đánh lừa.
-      ```bash
-      python -c "print([i+1 for i,l in enumerate(open('<note>.md',encoding='utf-8')) if chr(160) in l] or 'sach')"
-      ```
+```bash
+python scripts/verify_note.py "<note đích.md>" --raw "<file thô>" --vault "<gốc vault>"
+```
+
+Khối thô nằm ngay trong note đích thì bỏ `--raw`; mọi thứ báo ở những dòng thuộc
+khối thô là đương nhiên, chỉ xét các dòng ngoài nó. Không phải vault thì bỏ `--vault`.
+
+- **LỖI** — sửa hết trong một lần rồi chạy lại. Gồm bảng thiếu dòng ngăn cách, bảng
+  bị dòng trống cắt đôi (đọc file raw vẫn thẳng hàng, mở Obsidian mới vỡ), và
+  `U+00A0` trong note đích.
+- **BẢN THÔ** — không cần sửa; `U+00A0` ở đó nghĩa là lệnh khớp chuỗi trên khối
+  này sẽ trượt, nên hãy xoá theo số dòng.
+- **XEM LẠI** — sót một timestamp thường là còn sót cả đoạn quanh nó. Mốc phút
+  trong dòng nguồn thì hợp lệ.
+- **❓ CÒN TREO** và **WIKILINK** — chép vào báo cáo cuối.
+
+Phần máy không kiểm được, tự rà trong **một lượt đọc lại note đích**:
+
+- [ ] **Dòng nguồn có mặt**, đúng định danh chốt ở Bước 0.
 - [ ] **Đường dẫn, tên file, tên repo đã đối chiếu với thứ thật** (luật cứng 4).
       Chỗ nào chưa mở ra xem được thì phải còn `❓` — không có `❓` nghĩa là bạn
       đang khẳng định đã kiểm.
-- [ ] **Bảng nào cũng có dòng ngăn cách** ngay dưới header, và **không có dòng
-      trống giữa hai dòng của cùng một bảng** — Markdown đóng bảng tại dòng
-      trống, phần sau đổ ra chữ thô kèm nguyên dấu `|`. Đọc file raw vẫn thấy
-      thẳng hàng nên lỗi chỉ lộ khi mở Obsidian.
-- [ ] **Đọc lại note đích một lượt như người chưa biết gì** — chỗ nào không hiểu
-      thì nguồn còn đó để mở lại, sau khi xoá thì không.
+- [ ] **Đủ ý và hiểu được** với người chưa biết gì — chỗ nào thiếu thì nguồn còn đó
+      để mở lại, sau khi xoá thì không.
 
-Xong bốn mục mới xoá khối thô. Rồi **báo lại**: viết vào note nào, thêm mục gì,
-những `❓` nào còn treo, những `[[wikilink]]` nào trỏ note chưa tồn tại.
+Script hết LỖI (ngoài khối thô) và xong ba mục trên mới xoá khối thô. Rồi **báo lại**: viết vào note
+nào, thêm mục gì, những `❓` nào còn treo, những `[[wikilink]]` nào trỏ note chưa tồn tại.
 
 ## Red flags — dừng lại nếu bắt gặp mình đang nghĩ thế này
 
@@ -129,7 +152,7 @@ những `❓` nào còn treo, những `[[wikilink]]` nào trỏ note chưa tồn
 | "Link nguồn chắc là cái URL này" | Chắc là ≠ đúng. Hỏi. |
 | "Chỗ này nó nói nhầm, sửa lại cho đúng" | Bạn đang sửa theo trí nhớ của mình, không theo nguồn. `❓`. |
 | "Đường dẫn thì cứ chép y nguyên là an toàn nhất" | Chép y nguyên một đường dẫn sai tạo ra note trông chuẩn mà làm theo là hỏng. Mở repo ra đối chiếu (luật cứng 4). |
-| "Grep không thấy gì, chắc sạch rồi" | Ký tự vô hình dán từ Teams làm grep trượt êm ru. Quét `U+00A0` bằng Python. |
+| "Grep không thấy gì, chắc sạch rồi" | Ký tự vô hình dán từ Teams làm grep trượt êm ru. Chạy `verify_note.py`. |
 | "Ai nói câu này không quan trọng" | Với một quyết định thì chủ thể *là* nội dung. |
 | "Đoạn này chỉ là chào hỏi, cắt cả cụm cho nhanh" | Câu chốt hay nằm lẫn trong đoạn tán gẫu. Đọc hết rồi mới cắt. |
 | "Note kia cũng nói về cái này, nhưng tạo note mới gọn hơn" | Hai note cùng chủ đề rồi sẽ lệch nhau. Gộp. |
