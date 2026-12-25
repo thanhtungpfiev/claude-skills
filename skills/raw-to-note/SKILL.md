@@ -76,6 +76,20 @@ Ba loại hay gặp. Cột thứ ba là phần dễ mất nhất, đọc kỹ tr
 | **Transcript Udemy/YouTube** | Timestamp đầu dòng, từ đệm ("okay so", "right"), câu lặp lại y hệt, câu chào/quảng cáo khoá học | Tên API, tên lệnh, tên file hiện trên màn hình — **speech-to-text sai chính những chỗ này** (`flutter pub get` ra "flutter pop get"). Nghi ngờ thì `❓`, tuyệt đối không "sửa cho đúng" theo trí nhớ.<br>Thứ tự các bước trong demo — đó chính là nội dung |
 | **Web / Confluence / Docupedia** | Breadcrumb điều hướng, "Edit this page", "Last modified by", menu bên, footer, nút Export | Bảng — copy từ web hay vỡ cột; dựng lại bảng Markdown đủ cột **và** dòng ngăn cách `\|---\|`.<br>Link tương đối (`/display/SET/...`) — nối lại thành URL tuyệt đối, không thì nó gãy ngay khi rời trang gốc |
 
+### Viết sâu tới đâu
+
+Bảng trên nói cái gì không được làm rơi. Còn note dài hay ngắn thì tùy hai câu hỏi:
+bản gốc **còn mở lại được không**, và người đọc cần **nắm ý hay cần học**.
+
+| Nguồn | Độ sâu |
+|---|---|
+| **Còn mở lại được** — video YouTube, bài web công khai | Chỉ giữ ý cốt yếu, kèm mốc phút hoặc link. Bỏ tiểu sử, chuyện bên lề, ví dụ phụ: ai cần thì mở bản gốc |
+| **Khó hoặc không lấy lại được** — chat Teams, trang nội bộ, file rời | Giữ đủ chi tiết. Bỏ sót ở đây là mất hẳn |
+| **Học theo bài** — khoá học, sách | Viết đủ sâu để học lại được từ note, dù bản gốc vẫn còn |
+
+Người dùng nói rõ muốn ngắn hay kỹ thì theo người dùng. Cô đọng là bỏ bớt ý phụ,
+**không phải** bỏ định danh nguồn, dấu `❓` hay chủ thể của một quyết định.
+
 ## Bước 2 — Chọn note đích, và nói ra trước khi ghi
 
 1. Tìm trong vault xem chủ đề này đã có note chưa — **một lệnh** vừa grep mọi tên
@@ -92,6 +106,21 @@ Mở **một note cùng thư mục** — gộp vào note có sẵn thì chính n
 mở thêm — và bám theo: dòng breadcrumb đầu file, kiểu heading
 (có emoji hay không), thứ tự các mục, mục `## 🔗 Liên quan` cuối file. Vault đã
 có kiểu của nó rồi; một note lạc khuôn đọc như note đi mượn.
+
+Note anh em là mẫu về **bố cục**, không phải về độ dày. Nó dày đặc không có nghĩa là
+note mới cũng phải vậy: độ sâu đã chốt ở Bước 1.
+
+**Viết để đọc liền mạch:**
+
+- Mở đầu bằng một hai câu nói ý chính của cả nguồn, đọc riêng đoạn đó cũng hiểu.
+- Mỗi mục một ý. Gom theo ý, đừng đi lần lượt theo từng đoạn của nguồn.
+- Viết câu trọn vẹn, câu sau nối câu trước. Chuỗi mẩu câu cụt đọc rất trúc trắc, dù
+  đủ thông tin.
+- Đừng nói một ý hai lần, ví dụ vừa có mục "Điểm trọng yếu" vừa lặp lại ở từng mục.
+
+Các bước thao tác, lệnh và số liệu thì vẫn để dạng danh sách hoặc bảng.
+
+**Quy ước trình bày:**
 
 - Mọi liệt kê áp skill [[list-formatting]] — nối ngang bằng `·`, xuống bullet,
   hay `<br>` trong ô bảng, theo luật ở đó chứ không theo cảm tính.
@@ -138,10 +167,11 @@ Phần máy không kiểm được, tự rà trong **một lượt đọc lại 
 - [ ] **Đường dẫn, tên file, tên repo đã đối chiếu với thứ thật** (luật cứng 4).
       Chỗ nào chưa mở ra xem được thì phải còn `❓` — không có `❓` nghĩa là bạn
       đang khẳng định đã kiểm.
-- [ ] **Đủ ý và hiểu được** với người chưa biết gì — chỗ nào thiếu thì nguồn còn đó
-      để mở lại, sau khi xoá thì không.
+- [ ] **Đủ ý theo độ sâu ở Bước 1, và hiểu được** với người chưa biết gì — chỗ nào
+      thiếu thì bản thô còn đó để mở lại, sau khi xoá thì không.
+- [ ] **Đọc liền mạch** — gặp chỗ phải đọc lại mới hiểu thì viết lại chỗ đó.
 
-Script hết LỖI (ngoài khối thô) và xong ba mục trên mới xoá khối thô. Rồi **báo lại**: viết vào note
+Script hết LỖI (ngoài khối thô) và xong bốn mục trên mới xoá khối thô. Rồi **báo lại**: viết vào note
 nào, thêm mục gì, những `❓` nào còn treo, những `[[wikilink]]` nào trỏ note chưa tồn tại.
 
 ## Red flags — dừng lại nếu bắt gặp mình đang nghĩ thế này
@@ -156,6 +186,7 @@ nào, thêm mục gì, những `❓` nào còn treo, những `[[wikilink]]` nào
 | "Ai nói câu này không quan trọng" | Với một quyết định thì chủ thể *là* nội dung. |
 | "Đoạn này chỉ là chào hỏi, cắt cả cụm cho nhanh" | Câu chốt hay nằm lẫn trong đoạn tán gẫu. Đọc hết rồi mới cắt. |
 | "Note kia cũng nói về cái này, nhưng tạo note mới gọn hơn" | Hai note cùng chủ đề rồi sẽ lệch nhau. Gộp. |
+| "Video này có nhiều chi tiết hay, giữ hết cho chắc" | Bản gốc vẫn mở lại được. Note nhồi đủ thứ thì không ai đọc. Giữ ý cốt yếu và mốc phút. |
 | "Chủ đề này tôi biết, viết thẳng cho đầy đủ" | Thành ra lời mình đội lốt lời nguồn. Callout *Ngoài nguồn*. |
 
 ## Khi kho note không phải vault Obsidian
